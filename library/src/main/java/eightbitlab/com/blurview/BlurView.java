@@ -1,5 +1,6 @@
 package eightbitlab.com.blurview;
 
+import static eightbitlab.com.blurview.BlurController.DEFAULT_BLUR_RADIUS;
 import static eightbitlab.com.blurview.BlurController.DEFAULT_SCALE_FACTOR;
 import static eightbitlab.com.blurview.PreDrawBlurController.TRANSPARENT;
 
@@ -35,6 +36,7 @@ public class BlurView extends FrameLayout {
 
     BlurController blurController = new NoOpController();
 
+    private float blurRadius = DEFAULT_BLUR_RADIUS;
     @ColorInt
     private int overlayColor;
     private boolean blurAutoUpdate = true;
@@ -56,6 +58,7 @@ public class BlurView extends FrameLayout {
 
     private void init(AttributeSet attrs, int defStyleAttr) {
         TypedArray a = getContext().obtainStyledAttributes(attrs, R.styleable.BlurView, defStyleAttr, 0);
+        blurRadius = a.getFloat(R.styleable.BlurView_blurRadius, DEFAULT_BLUR_RADIUS);
         overlayColor = a.getColor(R.styleable.BlurView_blurOverlayColor, TRANSPARENT);
         a.recycle();
     }
@@ -116,6 +119,7 @@ public class BlurView extends FrameLayout {
             blurController = new PreDrawBlurController(this, target, overlayColor, algorithm, scaleFactor, applyNoise);
         }
 
+        blurController.setBlurRadius(blurRadius);
         return blurController;
     }
 
@@ -156,6 +160,7 @@ public class BlurView extends FrameLayout {
      * @see BlurViewFacade#setBlurRadius(float)
      */
     public BlurViewFacade setBlurRadius(float radius) {
+        this.blurRadius = radius;
         return blurController.setBlurRadius(radius);
     }
 
